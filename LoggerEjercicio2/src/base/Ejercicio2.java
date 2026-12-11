@@ -13,18 +13,20 @@ public class Ejercicio2 {
 			logger.setUseParentHandlers(false);
 
 			//3. crear consoleHandler es file o console
+			FileHandler fileHandler= null;
 			try
 			{
-				FileHandler fileHandler= new FileHandler("./log/ficheroLog.log" , true);
-				logger.addHandler(fileHandler);
-
-				//4. defino el nivel
-				fileHandler.setLevel(Level.INFO);
+				fileHandler= new FileHandler("./log/ficheroLog.log" , true);
+				fileHandler.setLevel(Level.ALL);
+				fileHandler.setFormatter(new SimpleFormatter());
+				logger.addHandler(fileHandler);				
+				
 			}catch(IOException e){
-				
-				
+				System.err.println("No se pudo crear el fichero de log: " + e.getMessage());
+				return;
 			}
-			
+			//4. Defino el nivel del logger
+			logger.setLevel(Level.ALL);
 		
 			//5. defino los mensajes
 			logger.info("iniciando el programa");
