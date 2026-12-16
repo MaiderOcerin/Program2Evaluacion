@@ -16,9 +16,9 @@ public class Ejercicio3 {
 			FileHandler fileHandler= null;
 			try
 			{
-				fileHandler= new FileHandler("./log/ficheroLog.log" , true);
+				fileHandler= new FileHandler("./log/ficheroLog.html" , true);
 				fileHandler.setLevel(Level.ALL);
-				fileHandler.setFormatter(new SimpleFormatter());
+				fileHandler.setFormatter(new HTMLFormatter());
 				logger.addHandler(fileHandler);				
 				
 			}catch(IOException e){

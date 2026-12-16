@@ -12,7 +12,7 @@ public class Ejercicio2 {
 			//2. evitar duplicado con el logger raiz, desactivo las caracteristicas que tendria la libreria para utilizar la mia
 			logger.setUseParentHandlers(false);
 
-			//3. crear consoleHandler es file o console
+			//3. crear Handler es file o console
 			FileHandler fileHandler= null;
 			try
 			{

@@ -1,9 +1,9 @@
-package logs;
+package ejercicio3;
 import java.util.logging.Formatter;
 import java.util.logging.Handler;
 import java.util.logging.LogRecord;
 
-public class FormatoHTML extends Formatter{
+public class HTMLFormatter extends Formatter{
 
 	public String format(LogRecord record) {
 		// TODO Auto-generated method stub
