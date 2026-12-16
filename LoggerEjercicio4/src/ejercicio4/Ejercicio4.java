@@ -1,30 +1,25 @@
-package ejercicio3;
+package ejercicio4;
 
 import java.util.logging.*;
+import java.io.FileInputStream;
 import java.io.IOException;
 
-public class Ejercicio3 {
+public class Ejercicio4 {
 
 		public static void main(String[] args) {
+			
+			try (FileInputStream fis= new FileInputStream("./properties/propiedades.properties")){
+					LogManager.getLogManager().readConfiguration(fis);
+			}catch (IOException e) {
+				System.err.println("No se pudo cargar logging.properties: " + e.getMessage());
+			}
 			//1. crear instancia logger
-			Logger logger = Logger.getLogger(Ejercicio3.class.getName());
+			Logger logger = Logger.getLogger(Ejercicio4.class.getName());
 
 			//2. evitar duplicado con el logger raiz, desactivo las caracteristicas que tendria la libreria para utilizar la mia
 			logger.setUseParentHandlers(false);
 
-			//3. crear consoleHandler es file o console
-			FileHandler fileHandler= null;
-			try
-			{
-				fileHandler= new FileHandler("./log/ficheroLog.html" , true);
-				fileHandler.setLevel(Level.ALL);
-				fileHandler.setFormatter(new HTMLFormatter());
-				logger.addHandler(fileHandler);				
-				
-			}catch(IOException e){
-				System.err.println("No se pudo crear el fichero de log: " + e.getMessage());
-				return;
-			}
+			
 			//4. Defino el nivel del logger
 			logger.setLevel(Level.ALL);
 		
