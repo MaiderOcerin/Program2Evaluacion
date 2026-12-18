@@ -1,9 +1,12 @@
 package gimnasio;
 
 import java.time.LocalDate;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.TreeMap;
+
 import entrenamiento.Cliente;
 import entrenamiento.Entrenamientos;
 
@@ -40,7 +43,7 @@ public class Main {
 
         // 2. MODIFICAR FECHAS AÑADIENDO UN DIA CON ITERATOR
 
-        Iterator<Map.Entry<String, Entrenamientos>> it = cliente1.getEntrenamientoH().entrySet().iterator();
+        /*Iterator<Map.Entry<String, Entrenamientos>> it = cliente1.getEntrenamientoH().entrySet().iterator();
 
         while (it.hasNext()) {
 
@@ -49,7 +52,9 @@ public class Main {
             Entrenamientos entreno = entrada.getValue();
 
             entreno.setFechaEntreno(entreno.getFechaEntreno().plusDays(1));
-        }
+        }*/
+       cliente1.modificarFecha();
+        
 
 
         // 3. MOSTRAR LOS CAMBIOS
@@ -57,7 +62,20 @@ public class Main {
         System.out.println("\nENTRENAMIENTOS CON LAS FECHAS MODIFICADAS");
 
         cliente1.visualizar();
+        
+        //Recorre el hash map y le pregunta si tiene el codigo WOD-100, me devuelve true o false
+        System.out.println(cliente1.getEntrenamientoH().containsKey ("WOD-100"));
+        
+        //4. PARA ORDENAR UN HASMAP CONSTRUYO UN TREE MAP
+        TreeMap<String, Entrenamientos> entrenamientoT = new TreeMap<>(cliente1.getEntrenamientoH());
 		
+        System.out.println("\nVisualiza el TREE MAP *****\n");
+		
+        Iterator<Map.Entry<String, Entrenamientos>> itEntrenamientoT = entrenamientoT.descendingMap().entrySet().iterator();
+		
+        while (itEntrenamientoT.hasNext()) {
+			System.out.println(itEntrenamientoT.next());
+		}
 	}
 
 }

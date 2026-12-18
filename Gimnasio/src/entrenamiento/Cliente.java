@@ -2,6 +2,8 @@ package entrenamiento;
 
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.Iterator;
+import java.util.Map;
 import java.util.Map.Entry;
 
 public class Cliente extends Persona{
@@ -28,7 +30,7 @@ public class Cliente extends Persona{
 	}
 	@Override
 	public String toString() {
-		return "Cliente [fechaAlta=" + fechaAlta + ", entrenamientoH=" + entrenamientoH + "]";
+		return "Cliente : " + getNombre() + " DNI: " + getDni()  + "\nFechaAlta=" + fechaAlta + ", entrenamientoH=" + entrenamientoH;
 	}
 	@Override
 	public void visualizar() {
@@ -46,6 +48,15 @@ public class Cliente extends Persona{
 
         contadorCodigo++;	
         }
+	public void modificarFecha() {
+		Iterator<Map.Entry<String, Entrenamientos>> it= entrenamientoH.entrySet().iterator();
+		while (it.hasNext()) {
+			Map.Entry<String, Entrenamientos> entrada = it.next();
+			Entrenamientos entrenamiento = entrada.getValue();
+			LocalDate fechaNueva = entrenamiento.getFechaEntreno().plusDays(1);
+			entrenamiento.setFechaEntreno(fechaNueva);
+		}
+	}
 
 	
 }

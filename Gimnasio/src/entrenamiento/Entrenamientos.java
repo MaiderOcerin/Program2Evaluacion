@@ -37,7 +37,4 @@ public class Entrenamientos {
 				+ ", numRepeticiones=" + numRepeticiones + "]";
 	}
 	
-	
-	
-	
 }

@@ -4,6 +4,7 @@ public class Trabajador extends Persona{
 	private String usuario;
 	private String contraseña;
 	private Cargo cargo;
+	
 	public Trabajador(String dni, String nombre, String usuario, String contraseña, Cargo cargo) {
 		super(dni, nombre);
 		this.usuario = usuario;
